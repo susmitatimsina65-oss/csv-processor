@@ -22,3 +22,9 @@ if __name__ == "__main__":
     if len(sys.argv) == 4:
         data = filter_rows(data, sys.argv[2], sys.argv[3])
     print_table(data)
+
+def write_csv(rows, path):
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
