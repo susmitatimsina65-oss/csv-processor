@@ -28,3 +28,6 @@ def write_csv(rows, path):
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
+
+def sort_by(rows, col, reverse=False):
+    return sorted(rows, key=lambda r: r.get(col, ""), reverse=reverse)
